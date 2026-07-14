@@ -181,7 +181,7 @@ export default function PortfolioAnalytics() {
                     <Cell key={entry.name} fill={chartColors[index]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(value: number) => `${value} deals`} />
+                <Tooltip formatter={(value) => `${Number(value ?? 0)} deals`} />
                 <Legend verticalAlign="bottom" height={36} />
               </PieChart>
             </ResponsiveContainer>
@@ -197,7 +197,7 @@ export default function PortfolioAnalytics() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="name" tick={{ fill: "#475569", fontSize: 12 }} />
                 <YAxis tick={{ fill: "#475569", fontSize: 12 }} />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value ?? 0))} />
                 <Bar dataKey="value" fill="#2563EB" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -219,7 +219,7 @@ export default function PortfolioAnalytics() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="month" tick={{ fill: "#475569", fontSize: 12 }} />
                 <YAxis tick={{ fill: "#475569", fontSize: 12 }} />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value ?? 0))} />
                 <Area type="monotone" dataKey="value" stroke="#2563EB" fill="url(#gradientArr)" strokeWidth={3} />
               </AreaChart>
             </ResponsiveContainer>
@@ -237,7 +237,7 @@ export default function PortfolioAnalytics() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="stage" tick={{ fill: "#475569", fontSize: 12 }} />
                 <YAxis tick={{ fill: "#475569", fontSize: 12 }} />
-                <Tooltip formatter={(value: number) => formatCurrency(value)} />
+                <Tooltip formatter={(value) => formatCurrency(Number(value ?? 0))} />
                 <Bar dataKey="value" fill="#0EA5E9" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -254,7 +254,7 @@ export default function PortfolioAnalytics() {
                 <XAxis type="number" dataKey="health" name="Health" tick={{ fill: "#475569", fontSize: 12 }} />
                 <YAxis type="number" dataKey="probability" name="Probability" tick={{ fill: "#475569", fontSize: 12 }} />
                 <ZAxis dataKey="arr" range={[60, 250]} />
-                <Tooltip cursor={{ strokeDasharray: "3 3" }} formatter={(value: number) => value.toString()} />
+                <Tooltip cursor={{ strokeDasharray: "3 3" }} formatter={(value) => String(value ?? "")} />
                 <Scatter data={riskHeatmap} fill="#2563EB" />
               </ScatterChart>
             </ResponsiveContainer>
@@ -270,7 +270,7 @@ export default function PortfolioAnalytics() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                 <XAxis dataKey="name" tick={{ fill: "#475569", fontSize: 12 }} />
                 <YAxis tick={{ fill: "#475569", fontSize: 12 }} />
-                <Tooltip formatter={(value: number) => `${value}%`} />
+                <Tooltip formatter={(value) => `${Number(value ?? 0)}%`} />
                 <Bar dataKey="value" fill="#22C55E" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -289,7 +289,7 @@ export default function PortfolioAnalytics() {
                   <Cell key={entry.name} fill={chartColors[index % chartColors.length]} />
                 ))}
               </Pie>
-              <Tooltip formatter={(value: number) => `${value} accounts`} />
+              <Tooltip formatter={(value) => `${Number(value ?? 0)} accounts`} />
               <Legend verticalAlign="bottom" height={36} />
             </PieChart>
           </ResponsiveContainer>

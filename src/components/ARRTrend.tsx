@@ -41,7 +41,7 @@ export default function ARRTrend({ data }: { data?: Point[] }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
             <XAxis dataKey="month" tick={{ fontSize: 12 }} />
             <YAxis tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
-            <Tooltip formatter={(value: number | string) => `₹${Number(value).toLocaleString()}`} />
+            <Tooltip formatter={(value) => `₹${Number(value ?? 0).toLocaleString()}`} />
             <Line type="monotone" dataKey="arr" stroke="#6366f1" strokeWidth={3} dot={{ r: 3 }} />
           </LineChart>
         </ResponsiveContainer>
